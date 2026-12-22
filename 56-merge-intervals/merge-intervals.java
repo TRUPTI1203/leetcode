@@ -1,23 +1,23 @@
-class Solution {
-    public int[][] merge(int[][] intervals) {
-        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
-
-        // Step 2: Store merged intervals
+class Solution{
+    public int[][] merge(int[][] intervals){
+        Arrays.sort(intervals,(a, b)->Integer.compare(a[0],b[0]));
         List<int[]> result = new ArrayList<>();
 
-        for (int[] interval : intervals) {
-            // If result is empty or intervals don't overlap
-            if (result.isEmpty() ||
-                result.get(result.size() - 1)[1] < interval[0]) {
-                result.add(interval);
-            } else {
-                // Merge overlapping intervals
-                result.get(result.size() - 1)[1] =
-                    Math.max(result.get(result.size() - 1)[1], interval[1]);
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        for(int i = 1;i < intervals.length;i++){
+            if(intervals[i][0] <= end){
+                end = Math.max(intervals[i][1], end);
+            }
+            else{
+                result.add(new int[]{start,end});
+                start = intervals[i][0];
+                end = intervals[i][1];
             }
         }
 
-        // Step 3: Convert list to 2D array
+        result.add(new int[]{start, end});
         return result.toArray(new int[result.size()][]);
     }
 }
